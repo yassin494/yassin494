@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>ExamFlow — Study Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-mark">E</div>
+      <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+      <h1>Exam<span>Flow</span></h1>
+      <p class="muted auth-intro">A clear plan. Small wins. Better exam days.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-mode="login">Log in</button>
+        <button class="auth-tab" data-mode="register">Create account</button>
+      </div>
+      <form id="authForm">
+        <label for="username">Username</label>
+        <input id="username" autocomplete="username" placeholder="Enter your username" required minlength="3" />
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required minlength="4" />
+        <p id="authError" class="error" aria-live="polite"></p>
+        <button class="primary-btn full" type="submit" id="authSubmit">Log in <span>→</span></button>
+      </form>
+      <p class="auth-note">Your tracker is saved in this browser on this device.</p>
+    </div>
+    <div class="auth-side">
+      <div class="side-orb orb-one"></div><div class="side-orb orb-two"></div>
+      <p class="eyebrow">MID-YEAR EXAMS · 2026–2027</p>
+      <h2>Make every<br><em>study session</em><br>count.</h2>
+      <p>Track daily tasks, external-book exams, model papers and your progress until the final exam.</p>
+      <div class="side-date"><span class="pulse"></span> Exam season · 3–21 January 2027</div>
+    </div>
+  </div>
+
+  <main id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark small">E</div><span>ExamFlow</span></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="overview"><span>◫</span> Overview</button>
+      <button class="nav-item" data-view="daily"><span>☑</span> Daily checklist</button>
+      <button class="nav-item" data-view="books"><span>▤</span> External books</button>
+      <button class="nav-item" data-view="models"><span>▦</span> Model exams</button>
+      <div class="sidebar-bottom">
+        <div class="mini-user"><div class="avatar" id="userAvatar">Y</div><div><b id="sideUsername">Student</b><small>My study space</small></div></div>
+        <button id="logoutBtn" class="logout">↪ Log out</button>
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel">YOUR EXAM DASHBOARD</p><h2 id="pageTitle">Overview</h2></div>
+        <div class="top-actions"><span class="date-chip">2026 — 2027</span><button class="icon-btn" id="resetBtn" title="Reset progress">↻</button></div>
+      </header>
+
+      <section id="overviewView" class="view">
+        <div class="welcome-card">
+          <div><p class="eyebrow light">KEEP YOUR MOMENTUM</p><h1>You're closer<br>than you think.</h1><p>One task at a time. Keep moving forward.</p></div>
+          <div class="welcome-art"><div class="ring ring-a"></div><div class="ring ring-b"></div><div class="art-star">✦</div><div class="art-number">21<span> JAN</span></div></div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top"><span>Tasks completed</span><b class="stat-icon green">✓</b></div><strong id="taskStat">0</strong><small id="taskSub">of 0 planned tasks</small><div class="progress-track"><div id="taskProgress" class="progress-fill green-fill"></div></div></div>
+          <div class="stat-card"><div class="stat-top"><span>Book exams solved</span><b class="stat-icon blue">▤</b></div><strong id="bookStat">18</strong><small>Across 4 external books</small><div class="progress-track"><div id="bookProgress" class="progress-fill blue-fill"></div></div></div>
+          <div class="stat-card"><div class="stat-top"><span>Model exams solved</span><b class="stat-icon purple">▦</b></div><strong id="modelStat">4</strong><small>Across 6 subjects</small><div class="progress-track"><div id="modelProgress" class="progress-fill purple-fill"></div></div></div>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">YOUR PLAN</p><h3>Upcoming exam dates</h3></div><button class="text-btn" data-goto="daily">View checklist →</button></div>
+        <div class="exam-grid" id="examGrid"></div>
+        <div class="bottom-grid">
+          <div class="panel"><div class="panel-head"><div><p class="eyebrow">NEXT STEP</p><h3>Today's focus</h3></div><span class="pill">Daily plan</span></div><div id="todayTasks" class="today-tasks"></div><button class="secondary-btn full" data-goto="daily">Open daily checklist</button></div>
+          <div class="panel quote-panel"><div class="quote-mark">“</div><h3>Progress over perfection.</h3><p>You don't need to finish every model. Focus on understanding your mistakes and improving with every exam.</p><div class="quote-line"></div><small>YOUR EXAMFLOW REMINDER</small></div>
+        </div>
+      </section>
+
+      <section id="dailyView" class="view hidden">
+        <div class="view-intro"><div><p class="eyebrow">YOUR DAY, ORGANIZED</p><h3>Daily checklist</h3><p class="muted">Tick tasks as you finish them. Your progress saves automatically.</p></div><div class="filter-wrap"><label for="dayFilter">Choose a day</label><select id="dayFilter"></select></div></div>
+        <div class="day-progress panel"><div><b id="dayProgressText">0 of 0 completed</b><small>Daily progress</small></div><div class="progress-track"><div id="dayProgressBar" class="progress-fill green-fill"></div></div></div>
+        <div id="dailyTaskList" class="task-list"></div>
+      </section>
+
+      <section id="booksView" class="view hidden">
+        <div class="view-intro"><div><p class="eyebrow">PRACTICE TRACKER</p><h3>External books</h3><p class="muted">Track completed exams from your outside books — not pages.</p></div></div>
+        <div class="counter-grid" id="bookCounters"></div>
+      </section>
+
+      <section id="modelsView" class="view hidden">
+        <div class="view-intro"><div><p class="eyebrow">PRACTICE TRACKER</p><h3>Model exams</h3><p class="muted">Track your solved model exams. You do not have to finish all 21.</p></div></div>
+        <div class="counter-grid" id="modelCounters"></div>
+      </section>
+      <footer>EXAMFLOW <span>·</span> Built for your mid-year exam journey</footer>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
